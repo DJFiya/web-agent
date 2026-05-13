@@ -26,7 +26,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         background: resolve(__dirname, "src/background/service-worker.ts"),
-        content: resolve(__dirname, "src/content/content-script.ts"),
         sidepanel: resolve(__dirname, "sidepanel/index.html"),
       },
       output: {

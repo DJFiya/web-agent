@@ -22,6 +22,55 @@ function canSnapshotUrl(url: string | undefined): boolean {
   return true;
 }
 
+function isNoReceivingEndError(message: string): boolean {
+  const m = message.toLowerCase();
+  return (
+    m.includes("receiving end does not exist") ||
+    m.includes("could not establish connection")
+  );
+}
+
+async function requestSnapshotFromTab(
+  tabId: number,
+  requestId: string | undefined,
+  payload: TabRequest
+): Promise<ExtensionResponse> {
+  const send = () =>
+    chrome.tabs.sendMessage(tabId, payload) as Promise<ExtensionResponse>;
+
+  try {
+    return await send();
+  } catch (e: unknown) {
+    const text = e instanceof Error ? e.message : String(e);
+    if (!isNoReceivingEndError(text)) {
+      return errResponse(text, requestId);
+    }
+
+    try {
+      await chrome.scripting.executeScript({
+        target: { tabId },
+        files: ["content.js"],
+      });
+    } catch (inj: unknown) {
+      const im = inj instanceof Error ? inj.message : String(inj);
+      return errResponse(
+        `Could not inject content script: ${im}. Reload the tab and try again.`,
+        requestId
+      );
+    }
+
+    try {
+      return await send();
+    } catch (e2: unknown) {
+      const m2 = e2 instanceof Error ? e2.message : String(e2);
+      return errResponse(
+        `${m2} Reload the page (tabs opened before the extension loaded need a refresh).`,
+        requestId
+      );
+    }
+  }
+}
+
 chrome.runtime.onInstalled.addListener(() => {
   void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
 });
@@ -103,18 +152,12 @@ chrome.runtime.onMessage.addListener(
             requestId: message.requestId,
           };
 
-          try {
-            const raw = await chrome.tabs.sendMessage(tab.id, payload);
-            sendResponse(raw as ExtensionResponse);
-          } catch (e: unknown) {
-            const msg =
-              e instanceof Error
-                ? e.message
-                : typeof e === "string"
-                  ? e
-                  : "Could not reach the page. Reload the tab or try a different site.";
-            sendResponse(errResponse(msg, message.requestId));
-          }
+          const raw = await requestSnapshotFromTab(
+            tab.id,
+            message.requestId,
+            payload
+          );
+          sendResponse(raw);
         })
         .catch((e: unknown) => {
           const msg = e instanceof Error ? e.message : String(e);

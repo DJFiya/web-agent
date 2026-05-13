@@ -3,7 +3,8 @@
   "name": "Web Agent",
   "version": "0.0.1",
   "description": "Conversational web agent with session context.",
-  "permissions": ["sidePanel", "storage", "tabs"],
+  "permissions": ["sidePanel", "storage", "tabs", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
   "background": {
     "service_worker": "background.js",
     "type": "module"

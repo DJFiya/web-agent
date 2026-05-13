@@ -11,5 +11,5 @@
     "types": ["chrome"]
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "dist", "vite.config.ts"]
+  "exclude": ["node_modules", "dist", "vite.config.ts", "vite.content.config.ts"]
 }
