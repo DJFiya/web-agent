@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  min-width: 280px;
+}
+
+.header h1 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.muted {
+  margin: 0 0 12px;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+button {
+  margin-right: 8px;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.out {
+  margin: 8px 0 0;
+  padding: 8px;
+  max-height: 220px;
+  overflow: auto;
+  background: rgba(127, 127, 127, 0.12);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

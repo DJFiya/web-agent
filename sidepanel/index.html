@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Agent</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <h1>Web Agent</h1>
+        <p class="muted">Session recording and chat will connect here.</p>
+      </header>
+      <section class="card">
+        <h2>Message bus</h2>
+        <button type="button" id="ping">Ping service worker</button>
+        <button type="button" id="tab">Get active tab</button>
+        <pre id="out" class="out" aria-live="polite"></pre>
+      </section>
+    </div>
+    <script type="module" src="/src/sidepanel/main.ts"></script>
+  </body>
+</html>
