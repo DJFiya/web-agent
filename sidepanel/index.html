@@ -9,10 +9,25 @@
     <div id="app">
       <header class="header">
         <h1>Web Agent</h1>
-        <p class="muted">Session recording and chat will connect here.</p>
+        <p class="muted">
+          Capture a token-light digest of the active tab (headings, controls,
+          main text). Use a normal https page; chrome:// and the Web Store are
+          blocked.
+        </p>
       </header>
+
       <section class="card">
-        <h2>Message bus</h2>
+        <h2>Page snapshot</h2>
+        <p class="hint">
+          Focus the tab you want, then capture. The content script debounces DOM
+          updates in the background.
+        </p>
+        <button type="button" id="snapshot">Capture page snapshot</button>
+        <pre id="snapshot-out" class="out" aria-live="polite"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Debug</h2>
         <button type="button" id="ping">Ping service worker</button>
         <button type="button" id="tab">Get active tab</button>
         <pre id="out" class="out" aria-live="polite"></pre>
